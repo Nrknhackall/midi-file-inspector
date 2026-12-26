@@ -55,7 +55,8 @@ def inspect(data: bytes) -> tuple[dict[str, object] | None, list[str]]:
             errors.append(f"chunk at byte {cursor} exceeds file length")
             break
         if signature != b"MTrk":
-            errors.append(f"unexpected chunk signature {signature!r} at byte {cursor}")
+            if signature == b"MThd":
+                errors.append(f"unexpected MThd header chunk at byte {cursor}")
         else:
             tracks += 1
         cursor = chunk_end

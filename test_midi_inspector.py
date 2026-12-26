@@ -36,6 +36,13 @@ class MidiInspectorTests(unittest.TestCase):
         mismatch[10:12] = struct.pack(">H", 2)
         self.assertTrue(any("declares" in e for e in inspect(bytes(mismatch))[1]))
 
+    def test_unknown_chunk_is_skipped(self):
+        data = midi()
+        unknown = b"JUNK" + struct.pack(">I", 3) + b"xyz"
+        report, errors = inspect(data[:14] + unknown + data[14:])
+        self.assertEqual(errors, [])
+        self.assertEqual(report["foundTracks"], 1)
+
     def test_invalid_division(self):
         self.assertTrue(any("ticks per quarter" in e for e in inspect(midi(0, 0))[1]))
         bad_smpte = (0x00 << 8) | 12
