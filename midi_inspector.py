@@ -54,9 +54,9 @@ def inspect(data: bytes) -> tuple[dict[str, object] | None, list[str]]:
         if chunk_end > len(data):
             errors.append(f"chunk at byte {cursor} exceeds file length")
             break
-        if signature != b"MTrk":
-            errors.append(f"unexpected chunk signature {signature!r} at byte {cursor}")
-        else:
+        # Standard MIDI Files may contain chunks unknown to this reader.
+        # Their declared length lets us skip them without interpreting them.
+        if signature == b"MTrk":
             tracks += 1
         cursor = chunk_end
     if tracks != expected_tracks:

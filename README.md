@@ -13,7 +13,7 @@ python midi_inspector.py song.mid
 python midi_inspector.py song.mid --json
 ```
 
-Checks MThd size and values, MTrk chunk boundaries, declared track count, format 0 track constraint, and timing division ranges. It does not interpret event payloads. Exit codes: 0 valid, 1 findings, 2 unreadable file.
+Checks MThd size and values, MTrk chunk boundaries, declared track count, format 0 track constraint, and timing division ranges. Unknown chunks are skipped by their declared lengths, as required by the Standard MIDI Files format. It does not interpret event payloads. Exit codes: 0 valid, 1 findings, 2 unreadable file.
 
 ## Tests
 
